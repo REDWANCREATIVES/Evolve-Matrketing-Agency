@@ -1,0 +1,173 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Syne:wght@700;800&family=JetBrains+Mono:wght@400;500;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Syne", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+  
+  --color-brand: #bdfd00;
+  --color-brand-dark: #97ca00;
+  --color-brand-light: #d4ff54;
+  --color-accent: #0e4a55;
+  --color-accent-light: #1c7989;
+  
+  --color-dark-bg: #09090b;
+  --color-dark-card: #121214;
+  --color-dark-border: rgba(255, 255, 255, 0.08);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-dark-bg);
+    color: #f4f4f5;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #09090b;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #27272a;
+    border-radius: 4px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #3f3f46;
+  }
+}
+
+/* Glassmorphism & Glow Utilities */
+.glass-panel {
+  background: rgba(18, 18, 20, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.glass-panel-hover {
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-panel-hover:hover {
+  background: rgba(24, 24, 28, 0.85);
+  border-color: rgba(189, 253, 0, 0.3);
+  box-shadow: 0 10px 30px -10px rgba(189, 253, 0, 0.15);
+  transform: translateY(-2px);
+}
+
+.text-gradient {
+  background: linear-gradient(135deg, #ffffff 35%, #bdfd00 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-gradient-accent {
+  background: linear-gradient(135deg, #bdfd00 0%, #1c7989 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Grid overlay background */
+.bg-grid-pattern {
+  background-image: 
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+  background-position: center center;
+}
+
+.radial-glow {
+  background: radial-gradient(circle at 50% 50%, rgba(189, 253, 0, 0.08) 0%, transparent 60%);
+}
+
+.radial-glow-accent {
+  background: radial-gradient(circle at 50% 50%, rgba(14, 74, 85, 0.15) 0%, transparent 65%);
+}
+
+/* Interactive spotlight lighting */
+.mouse-spotlight {
+  background: radial-gradient(
+    600px circle at var(--mouse-x, -9999px) var(--mouse-y, -9999px),
+    rgba(189, 253, 0, 0.08) 0%,
+    rgba(14, 74, 85, 0.03) 40%,
+    transparent 80%
+  );
+}
+
+.mouse-spotlight-core {
+  background: radial-gradient(
+    200px circle at var(--mouse-x, -9999px) var(--mouse-y, -9999px),
+    rgba(189, 253, 0, 0.05) 0%,
+    transparent 100%
+  );
+}
+
+/* Custom 3D perspective animations */
+.perspective-card {
+  perspective: 1000px;
+}
+
+/* Marquee animation */
+@keyframes marquee {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 25s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Hover Light effect for all cards (ParallaxCard, glass-panel, bento cards) */
+.glass-panel, .pricing-card, [id^="project-card-"], [id^="team-member-"], [id^="service-card-"], .interactive-element-glow {
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+}
+
+.glass-panel::before, [id^="project-card-"]::before, [id^="team-member-"]::before, [id^="service-card-"]::before, .interactive-element-glow::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.0) 100%);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+
+.glass-panel:hover::before, [id^="project-card-"]:hover::before, [id^="team-member-"]:hover::before, [id^="service-card-"]:hover::before, .interactive-element-glow:hover::before {
+  background: linear-gradient(135deg, rgba(189, 253, 0, 0.4) 0%, rgba(28, 121, 137, 0.4) 100%);
+}
+
+.glass-panel:hover, [id^="project-card-"]:hover, [id^="team-member-"]:hover, [id^="service-card-"]:hover, .interactive-element-glow:hover {
+  box-shadow: 0 0 35px rgba(189, 253, 0, 0.18);
+  border-color: rgba(189, 253, 0, 0.3) !important;
+}
+
+/* Button hover light and glowing text */
+button, .btn-glow {
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+button:hover {
+  text-shadow: 0 0 8px rgba(255, 255, 255, 0.3);
+}
+
+button.bg-brand:hover, button.bg-brand-light:hover, button.bg-gradient-to-r:hover {
+  box-shadow: 0 0 25px rgba(189, 253, 0, 0.6) !important;
+}
+

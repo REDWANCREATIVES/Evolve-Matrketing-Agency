@@ -1,0 +1,8 @@
+{
+  "name": "Evolve Marketing Agency",
+  "description": "Elite premium 3D marketing agency offering high-converting multi-channel digital scaling, creative short-form content production, and ultra-high performance web design & development.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
